@@ -1,0 +1,942 @@
+#bbkGuideMainPlace #bbkGuide_NewTabNameField,
+#bbkGuideMainPlace #bbkGuide_RenameTabNameField,
+#bbkGuideMainPlace #bbkGuide_SearchNotesField,
+#bbkGuideMainPlace #bbkGuide_AddNewPageField,
+#bbkGuideMainPlace #bbkGuide_EditNoteField,
+#bbkGuideMainPlace .bbkGuideTabsDropdown {
+   font-style: normal !important;
+   font-weight: 400 !important;
+   font-synthesis: none !important;
+   font-synthesis-style: none !important;
+   font-synthesis-weight: none !important;
+   font-synthesis-small-caps: none !important;
+   font-variant: normal !important;
+   font-feature-settings: normal !important;
+   font-variation-settings: normal !important;
+   font-optical-sizing: auto !important;
+   font-stretch: 100% !important;
+   text-transform: none !important;
+   transform: none !important;
+   letter-spacing: 0.1px !important;
+   -webkit-font-smoothing: antialiased !important;
+}
+
+#bbkGuideMainPlace #bbkGuide_NewTabNameField::placeholder,
+#bbkGuideMainPlace #bbkGuide_RenameTabNameField::placeholder,
+#bbkGuideMainPlace #bbkGuide_SearchNotesField::placeholder,
+#bbkGuideMainPlace #bbkGuide_AddNewPageField::placeholder,
+#bbkGuideMainPlace #bbkGuide_EditNoteField::placeholder {
+   font-style: normal !important;
+   font-weight: 400 !important;
+   transform: none !important;
+   opacity: 1 !important;
+   color: rgba(0,0,0,0.4) !important;
+}
+
+#bbkGuideMainPlace,
+#bbkGuideMainPlace *,
+#bbkGuideMainPlace *::before,
+#bbkGuideMainPlace *::after {
+    font-family: arial, sans-serif !important;
+    font-style: normal !important;
+    text-transform: none !important;
+    font-variant: normal !important;
+}
+
+#bbkGuideMainPlace input,
+#bbkGuideMainPlace textarea,
+#bbkGuideMainPlace select {
+   background: rgba(255,255,255,0.85) !important;
+   -webkit-appearance: none !important;
+   appearance: none !important;
+   border: none;
+   outline: none;
+   box-shadow: none !important;
+}
+
+/* Триггер поле */
+#bbkGuideMainPlaceTrigger
+{
+   position: fixed;
+   z-index:2147483646;
+   left:0px;
+   top:40px;
+   bottom:0px;
+   width:2px;
+   background: none;
+}
+
+/* Уведомление */
+#bbkGuidePushDiv
+{
+   position: fixed;
+   bottom:14px;
+   left:20px;
+   z-index:2147483648;
+   border-radius:15px;
+   color: white;
+   text-align: center;
+   line-height:45px;
+   font-size:14px;
+   letter-spacing: 0.2px;
+   pointer-events: none;
+   opacity:0;
+   transition: all 0.3s;
+   padding-left:20px;
+   padding-right:20px;
+}
+
+/* Главный блок */
+#bbkGuideMainPlace
+{
+   position: fixed;
+   top: 0;
+   left: -621px;
+   width: 620px;
+   bottom: 0;
+   transform: translate3d(0, 0, 0);
+   backface-visibility: hidden;
+   perspective: 1000;
+   will-change: transform;
+   transition: transform 0.33s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+   background: rgba(255, 255, 255, 0.85);
+   backdrop-filter: blur(7px);
+   z-index: 2147483647;
+   pointer-events: none;
+   user-select: none;
+   color: black;
+}
+
+/* Базовый шрифт по умолчанию */
+#bbkGuideMainPlace {
+   font-family: arial, sans-serif;
+   font-size: 14px;
+   font-weight: 400;
+   font-style: normal;
+   line-height: normal;
+}
+
+/* Все элементы внутри наследуют наш шрифт, если не задан явно */
+#bbkGuideMainPlace button, #bbkGuidePushDiv,
+#bbkGuideMainPlace input,
+#bbkGuideMainPlace textarea,
+#bbkGuideMainPlace select,
+#bbkGuideMainPlace .bbkGuideTabs,
+#bbkGuideMainPlace .bbkGuideNotes,
+#bbkGuideMainPlace .bbkGuideSearchItem,
+#bbkGuideMainPlace .bbkGuideMainPlace_Title,
+#bbkGuideMainPlace #bbkGuideMainPlace_TabName,
+#bbkGuideMainPlace .bbkGuideMainPlace_SmallTitle,
+#bbkGuideMainPlace .bbkGuideNotesComment,
+#bbkGuideMainPlace .bbkGuide_SettingsPlace_Block_Label,
+#bbkGuideMainPlace .bbkGuide_SettingsPlace_Block_Title,
+#bbkGuideMainPlace .bbkGuide_SettingsPlace_Block_Tumbler,
+#bbkGuideMainPlace .bbkGuide_HelpPlace_Block_Label,
+#bbkGuideMainPlace .bbkGuide_HelpPlace_Block_Title,
+#bbkGuideMainPlace #bbkGuide_SearchResultsCounter,
+#bbkGuideMainPlace #bbkGuide_SavedSearchesPlace button,
+#bbkGuideMainPlace #bbkGuideMainPlaceSearchEmpty,
+#bbkGuideMainPlace #bbkGuideMainPlaceSearchItem1,
+#bbkGuideMainPlace #bbkGuideMainPlaceEmptyTabHint,
+#bbkGuideMainPlace #bbkGuideHappyBirthdayBlock,
+#bbkGuideMainPlace #bbkGuideDonatButton,
+#bbkGuideMainPlace .bbkGuideTabsDropdown {
+   font-family: arial, sans-serif !important;
+   font-style: normal !important;
+   text-transform: none !important;
+   letter-spacing: 0.2px !important;
+}
+
+#bbkGuideMainPlaceCover
+{
+   position: fixed;
+   inset: 0px;
+   background: rgba(0,0,0,0.4);
+   z-index:500000;
+   opacity:0;
+   pointer-events: none;
+   transition: all 0.4s;
+}
+
+/* Верхнее меню в главном блоке и на странице записей*/
+#bbkGuideMainPlace .bbkGuide_TopMenu
+{
+   height:40px;
+   padding:0px;
+   border-radius:14px;
+   overflow: hidden;
+   margin-top:12px;
+   margin-left:20px;
+   background: rgba(255,255,255,0.7);
+   background: none;
+   display: inline-block;
+   transition: all 0.2s;
+   color: black;
+}
+#bbkGuideMainPlace .bbkGuide_TopMenu button, #bbkGuideMainPlace .bbkGuideMiniEditorButton
+{
+   height:40px;
+   border:none;
+   border-bottom:none;
+   border-radius:13px;
+   cursor: pointer;
+   background: rgba(255,255,255,0.7);
+   width:135px;
+   line-height:21px;
+   font-family: arial;
+   font-size:14px;
+   letter-spacing:0.2px;
+   transition: all 0.1s;
+   margin-right:10px;
+   opacity:1;
+   color: black;
+   font-weight:400;
+   box-shadow: none;
+}
+
+#bbkGuideMainPlace #bbkGuideMiniEditorPlace
+{
+   margin-left:20px;
+   margin-top:10px;
+   width:590px;
+}
+
+#bbkGuideMainPlace .bbkGuideMiniEditorButton
+{
+   width:85px;
+}
+
+#bbkGuideMainPlace .bbkGuide_TopMenu button:last-child
+{
+   margin-right:0px;
+}
+#bbkGuideMainPlace .bbkGuide_TopMenu button:hover, #bbkGuideMainPlace .bbkGuideMiniEditorButton:hover
+{
+   background: #333;
+   color: white;
+}
+
+/* Пространство для вкладок и сами вкладки*/
+#bbkGuideMainPlace #bbkGuideMainPlace_TabsPlace
+{
+   margin-top:13px;
+   margin-left:20px;
+   padding-bottom:20px;
+   border-radius:15px;
+   width:585px;
+   height:300px;
+   display: grid;
+   grid-template-columns: repeat(auto-fill, minmax(150px, auto));
+   grid-auto-rows: max-content;
+   gap: 15px 15px;
+   align-items: start;
+   overflow-y: scroll;
+   max-height: auto;
+   scroll-behavior: smooth;
+}
+#bbkGuideMainPlace #bbkGuideMainPlace_TabsPlace::-webkit-scrollbar
+{
+    width: 4px;
+}
+#bbkGuideMainPlace #bbkGuideMainPlace_TabsPlace::-webkit-scrollbar-track
+{
+    background: transparent;
+}
+#bbkGuideMainPlace #bbkGuideMainPlace_TabsPlace::-webkit-scrollbar-thumb
+{
+    background-color: rgba(0, 0, 0, 0);
+    border-radius: 4px;
+}
+#bbkGuideMainPlace .bbkGuideTabs
+{
+   height: 90px;
+   width: 183px;
+   margin-top: 0px;
+   border-radius: 17px;
+   text-align: center;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   font-family: arial;
+   font-size:15px;
+   letter-spacing:0.2px;
+   flex-direction: column;
+   padding: 10px;
+   box-sizing: border-box;
+   user-select:none;
+   cursor:pointer;
+   transition: all 0.1s;
+   background: rgba(255,255,255,0.7);
+   hyphens: auto;
+   color: black;
+}
+#bbkGuideMainPlace .bbkGuideTabs:hover
+{
+   background: #333;
+   color: white;
+}
+body.dragging-tab #bbkGuideMainPlace .bbkGuideTabs:hover
+{
+   background-color: inherit !important;
+}
+#bbkGuideMainPlace .bbkGuideTabs_dragging
+{
+   opacity: 0.5 !important;
+   background-color: #f8f9fa !important;
+   border: 2px dashed #6c757d !important;
+   box-shadow: 0 0 10px rgba(0,0,0,0.1) !important;
+   cursor: grabbing !important;
+}
+
+#bbkGuideMainPlace .bbkGuideTabs_dragging:hover, #bbkGuideMainPlace .bbkGuideTabs_drag-over:hover
+{
+   background: inherit !important;
+}
+
+#bbkGuideMainPlace .bbkGuideTabs_drag-over
+{
+   transform: scale(0.97);
+   position: relative;
+}
+
+#bbkGuideMainPlace .bbkGuideTabs_drag-over::before
+{
+    content: '';
+    position: absolute;
+    top: 0px;
+    left: 0;
+    right: 0;
+    height: 2px;
+}
+
+#bbkGuideMainPlace .bbkGuideMainPlace_Title
+{
+   font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans',sans-serif,'Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol','Noto Color Emoji';
+   font-size: 30px;
+   margin-left:20px;
+   margin-top:20px;
+   user-select: none;
+   cursor: normal;
+   color: black;
+   height:39px;
+}
+
+/* Страница вкладки */
+#bbkGuideMainPlace #bbkGuideMainPlace_TabName
+{
+   font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans',sans-serif,'Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol','Noto Color Emoji';
+   font-size: 30px;
+   margin-left:20px;
+   margin-top:20px;
+   height: 39px;
+   color: black;
+}
+#bbkGuideMainPlace #bbkGuideMainPlace_PlaceForNotes
+{
+   margin-top:13px;
+   margin-left:20px;
+   width:584px;
+   overflow-y: scroll;
+   scroll-behavior: smooth;
+   transform: translateZ(0);
+   backface-visibility: hidden;
+   perspective: 1000;
+   border-radius:15px;
+}
+#bbkGuideMainPlace #bbkGuideMainPlace_PlaceForNotes::-webkit-scrollbar, #bbkGuideMainPlace #bbkGuide_AddNewPageField::-webkit-scrollbar, #bbkGuideMainPlace #bbkGuide_EditNoteField::-webkit-scrollbar, #bbkGuideMainPlace #bbkGuide_SearchedNotesPlace::-webkit-scrollbar, #bbkGuideMainPlace #bbkGuide_SettingsPlace::-webkit-scrollbar, #bbkGuideMainPlace #bbkGuide_HelpPlace::-webkit-scrollbar
+{
+    width: 4px;
+}
+#bbkGuideMainPlace #bbkGuideMainPlace_PlaceForNotes::-webkit-scrollbar-track, #bbkGuideMainPlace #bbkGuide_AddNewPageField::-webkit-scrollbar-track, #bbkGuideMainPlace #bbkGuide_EditNoteField::-webkit-scrollbar-track, #bbkGuideMainPlace #bbkGuide_SearchedNotesPlace::-webkit-scrollbar-track, #bbkGuideMainPlace #bbkGuide_SettingsPlace::-webkit-scrollbar-track, #bbkGuideMainPlace #bbkGuide_HelpPlace::-webkit-scrollbar-track
+{
+    background: transparent;
+}
+#bbkGuideMainPlace #bbkGuideMainPlace_PlaceForNotes::-webkit-scrollbar-thumb, #bbkGuideMainPlace #bbkGuide_AddNewPageField::-webkit-scrollbar-thumb, #bbkGuideMainPlace #bbkGuide_EditNoteField::-webkit-scrollbar-thumb, #bbkGuideMainPlace #bbkGuide_SearchedNotesPlace::-webkit-scrollbar-thumb, #bbkGuideMainPlace #bbkGuide_SettingsPlace::-webkit-scrollbar-thumb, #bbkGuideMainPlace #bbkGuide_HelpPlace::-webkit-scrollbar-thumb
+{
+    background-color: rgba(0, 0, 0, 0.0);
+    border-radius: 4px;
+}
+#bbkGuideMainPlace .bbkGuideNotes
+{
+   width:100%;
+   padding:18px;
+   padding-bottom:16px;
+   box-sizing: border-box;
+   background: rgba(255,255,255,0.57);
+   border-radius:17px;
+   margin-bottom:17px;
+   font-family: arial;
+   font-size:15px;
+   letter-spacing:0.2px;
+   line-height:24px;
+   transition: all 0.06s;
+   cursor: pointer;
+   user-select: none;
+   white-space: pre-wrap;
+   will-change: transform;
+   position: relative;
+   color: black;
+   font-family: arial, sans-serif !important;
+   font-style: normal !important;
+   text-transform: none !important;
+   letter-spacing: 0.2px !important;
+}
+#bbkGuideMainPlace .bbkGuideNotes:hover
+{
+   background: rgb(255,255,255);
+}
+#bbkGuideMainPlace .bbkGuideDeleteTabButton
+{
+   background: none;
+   color: #f33341;
+}
+#bbkGuideMainPlace .bbkGuideDeleteTabButton:hover
+{
+   background: white;
+}
+
+#bbkGuideMainPlace .bbkGuideMainPlace_SmallTitle
+{
+   font-family: arial;
+   font-size:14px;
+   opacity:0.7;
+   margin-left:20px;
+   margin-top:10px;
+   padding-right:40px;
+   line-height:26px;
+   letter-spacing: 0.16px;
+   user-select: none;
+   cursor: normal;
+   color: black;
+}
+
+/* Слой создания новой вкладки */
+#bbkGuideMainPlace #bbkGuide_NewTabNameField,
+#bbkGuideMainPlace #bbkGuide_RenameTabNameField,
+#bbkGuideMainPlace #bbkGuide_SearchNotesField
+{
+   margin-left:20px !important;
+   margin-top:10px !important;
+   height:43px !important;
+   line-height: 36px !important;
+   width:580px !important;
+   min-width:580px !important;
+   max-width:580px !important;
+   box-sizing:border-box !important;
+   border-radius:15px !important;
+   border: 1px solid rgb(234,236,239) !important;
+   padding-left:15px !important;
+   padding-right:10px !important;
+   font-size:14px !important;
+   outline: none !important;
+   transition: all 0.1s;
+   letter-spacing:0.1px !important;
+   color: black !important;
+   display:inline-block !important;
+   vertical-align:baseline !important;
+}
+#bbkGuideMainPlace #bbkGuide_SearchNotesField
+{
+   width:580px;
+   margin-top:-20px;
+}
+#bbkGuideMainPlace #bbkGuide_NewTabNameField:focus, #bbkGuideMainPlace #bbkGuide_RenameTabNameField:focus, #bbkGuideMainPlace #bbkGuide_SearchNotesField:focus
+{
+   border:1px solid rgba(230,230,230,0);
+}
+#bbkGuideMainPlace #bbkGuide_NewTabCreateButton, #bbkGuideMainPlace #bbkGuide_AddNewPageButton, #bbkGuideMainPlace #bbkGuide_RenamePageButton
+{
+   height:43px;
+   border:none;
+   border-radius:15px;
+   cursor: pointer;
+   background: black;
+   color: white;
+   padding-left:18px;
+   padding-right:18px;
+   line-height:21px;
+   font-family: arial;
+   font-size:14px;
+   letter-spacing:0.2px;
+   transition: all 0.3s;
+   margin-left:20px;
+   margin-top:15px;
+   opacity:0.15;
+   pointer-events: none;
+}
+#bbkGuideMainPlace #bbkGuide_NewTabCreateButton:hover, #bbkGuideMainPlace #bbkGuide_AddNewPageButton:hover, #bbkGuideMainPlace #bbkGuide_RenamePageButton:hover
+{
+   text-decoration: underline;
+}
+
+
+/* Удаление вкладки */
+#bbkGuideMainPlace #bbkGuide_DeleteTabButton, #bbkGuideMainPlace #bbkGuide_SaveEditNoteButton, #bbkGuideMainPlace #bbkGuide_DeleteNoteTabButton, #bbkGuideMainPlace #bbkGuide_MoveNoteButton
+{
+   height:43px;
+   border:none;
+   border-radius:15px;
+   cursor: pointer;
+   background: black;
+   color: white;
+   padding-left:18px;
+   padding-right:18px;
+   line-height:21px;
+   font-family: arial;
+   font-size:14px;
+   letter-spacing:0.2px;
+   transition: all 0.3s;
+   margin-left:20px;
+   margin-top:15px;
+   opacity:0.15;
+}
+#bbkGuideMainPlace #bbkGuide_DeleteTabButton:hover, #bbkGuideMainPlace #bbkGuide_SaveEditNoteButton:hover, #bbkGuideMainPlace #bbkGuide_DeleteNoteTabButton:hover, #bbkGuideMainPlace #bbkGuide_MoveNoteButton:hover
+{
+   opacity:1;
+   text-decoration: underline;
+}
+#bbkGuideMainPlace #bbkGuide_SaveEditNoteButton
+{
+   opacity:0.8;
+}
+
+/* Добавление записи */
+#bbkGuideMainPlace #bbkGuide_AddNewPageField, #bbkGuideMainPlace #bbkGuide_EditNoteField
+{
+   width:579px;
+   height:400px;
+   border-radius:15px;
+   resize: none;
+   margin-left:20px;
+   margin-top:14px;
+   border: 1px solid rgb(234,236,239);
+   padding:15px;
+   box-sizing: border-box;
+   font-family: arial;
+   font-size:14px;
+   letter-spacing:0.2px;
+   outline: none;
+   line-height:24px;
+   color: black;
+}
+#bbkGuideMainPlace #bbkGuide_AddNewPageField:focus, #bbkGuideMainPlace #bbkGuide_EditNoteField:focus
+{
+   border:1px solid rgba(0,0,0,0);
+}
+
+/* Кнопки управления для записей */
+#bbkGuideMainPlace .bbkGuideNotes_ActionButton
+{
+   display: inline-block;
+   margin-top:10px;
+   background: none;
+   border-radius:0px;
+   height:20px;
+}
+
+#bbkGuideMainPlace .bbkGuideNotes_ActionButton svg
+{
+   margin-right:17px;
+   fill:black;
+   opacity:0.15;
+   transition: all 0.1s;
+}
+#bbkGuideMainPlace .bbkGuideNotes_ActionButton svg:hover
+{
+   opacity:1;
+   transform: scale(1.2);
+}
+#bbkGuideMainPlace .bbkGuideNotes_ActionButton_AddNoteToMagicButton:hover
+{
+   fill: #1ad6fd;
+}
+#bbkGuideMainPlace .bbkGuideNotes_ActionButton_DeleteNoteButton:hover
+{
+   fill: #f33341;
+}
+
+/* Комментарий для шаблона */
+#bbkGuideMainPlace .bbkGuideNotesComment
+{
+   background: rgb(230,230,230);
+   padding:4px;
+   padding-left:18px;
+   padding-right:7px;
+   border-radius:15px 15px 0px 0px;
+   position: absolute;
+   top:0px;
+   left:0px;
+   right:0px;
+   line-height:29px;
+   font-family: arial;
+   font-size:14px;
+   white-space: nowrap;
+   overflow: hidden;
+   text-overflow: ellipsis;
+   color: black;
+}
+
+/* Поиск по записям */
+#bbkGuideMainPlace #bbkGuide_SearchedNotesPlace, #bbkGuideMainPlace #bbkGuide_SettingsPlace, #bbkGuideMainPlace #bbkGuide_HelpPlace
+{
+   width:580px;
+   margin-left:20px;
+   margin-top:20px;
+   border-radius:15px;
+   overflow-y: scroll;
+}
+#bbkGuideMainPlace .bbkGuideSearchItem
+{
+   width:100%;
+   padding:18px;
+   box-sizing: border-box;
+   background: rgba(255,255,255,0.6);
+   border-radius:15px;
+   margin-bottom:25px;
+   font-family: arial;
+   font-size:15px;
+   letter-spacing:0.2px;
+   line-height:24px;
+   transition: all 0.12s;
+   cursor: pointer;
+   user-select: none;
+   white-space: pre-wrap;
+   will-change: transform;
+   position: relative;
+   color: black;
+}
+#bbkGuideMainPlace .bbkGuideSearchItem:hover
+{
+   background: white;
+}
+#bbkGuideMainPlace #bbkGuideMainPlaceSearchEmpty, #bbkGuideMainPlace #bbkGuideMainPlaceSearchItem1, #bbkGuideMainPlace #bbkGuideMainPlaceEmptyTabHint
+{
+   width:100%;
+   text-align: center;
+   font-size:14px;
+   font-family:arial;
+   letter-spasing:0.3px;
+   margin-top:20px;
+   opacity:0.35;
+   user-select: none;
+   line-height:25px;
+   color: black;
+}
+#bbkGuideMainPlace .bbkGuideSearchSpan
+{
+   background: #fdeed9;
+   border-radius:2px;
+}
+
+/* Перемещение записи */
+#bbkGuideMainPlace .bbkGuideTabsDropdown
+{
+   height:43px;
+   width:350px;
+   margin-left:20px;
+   margin-top:15px;
+   margin-bottom:5px;
+   border:none;
+   border-radius:15px;
+   cursor: pointer;
+   padding:10px;
+   padding-left:15px;
+   font-size:14px;
+   font-family:arial;
+   letter-spasing:0.2px;
+   outline: 1px solid rgba(0,0,0,0);
+   -webkit-appearance: none;
+   -moz-appearance: none;
+   background-image: url('data:image/svg+xml;utf8,<svg fill="grey" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>');
+   background-repeat: no-repeat;
+   background-position: right 10px center;
+   background-size: 20px;
+   transition: all 0.2s;
+   color: black;
+}
+
+/* Настройки */
+#bbkGuideMainPlace #bbkGuide_SettingsPlace, #bbkGuideMainPlace #bbkGuide_HelpPlace
+{
+   border-radius:15px;
+   margin-top:13px;
+   user-select: none;
+   scroll-behavior: smooth;
+}
+#bbkGuideMainPlace .bbkGuide_SettingsPlace_Block, #bbkGuideMainPlace .bbkGuide_HelpPlace_Block
+{
+   margin-bottom: 20px;
+   padding: 20px;
+   background: rgba(255,255,255,0.57);
+   border-radius: 17px;
+   border: 1px solid rgba(226, 226, 226, 0.3);
+   cursor: pointer;
+   transition: all 0.13s cubic-bezier(0.4, 0, 0.2, 1);
+   position: relative;
+   overflow: hidden;
+}
+#bbkGuideMainPlace .bbkGuide_SettingsPlace_Block:hover, #bbkGuideMainPlace .bbkGuide_HelpPlace_Block:hover
+{
+   background: rgba(255,255,255,1);
+}
+#bbkGuideMainPlace .bbkGuide_SettingsPlace_Block_Label, #bbkGuideMainPlace .bbkGuide_HelpPlace_Block_Label
+{
+   font-weight: 400;
+   font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans',sans-serif,'Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol','Noto Color Emoji';
+   font-size: 22px;
+
+   color: #1f2937;
+   margin-bottom: 8px;
+   display: flex;
+   align-items: center;
+   gap: 10px;
+}
+#bbkGuideMainPlace .bbkGuide_SettingsPlace_Block_Title, #bbkGuideMainPlace .bbkGuide_HelpPlace_Block_Title
+{
+   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+   font-size: 15px;
+   line-height: 1.6;
+   color: #6b7280;
+   margin-top: 6px;
+   font-weight: 400;
+   letter-spacing: 0.01em;
+}
+#bbkGuideMainPlace .bbkGuide_SettingsPlace_Block_Tumbler
+{
+   height: 40px;
+   border: none;
+   border-radius: 15px;
+   cursor: pointer;
+   border: none;
+   width: 60px;
+   font-family: 'Inter', sans-serif;
+   font-size: 14px;
+   font-weight: 500;
+   letter-spacing: 0.02em;
+   color: black;
+   margin-top: 13px;
+   margin-bottom: 8px;
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   gap: 8px;
+   background: rgb(230,230,230);
+   position: relative;
+   overflow: hidden;
+}
+#bbkGuideMainPlace .bbkGuide_SettingsPlace_Block_Tumbler:hover
+{
+   background: rgb(236,236,236);
+}
+#bbkGuideMainPlace .bbkGuide_HelpPlace_Block
+{
+   cursor: auto;
+}
+#bbkGuideMainPlace .bbkGuide_HelpPlace_Block_Title
+{
+   margin-bottom:5px;
+}
+#bbkGuideMainPlace .bbkGuide_HelpPlace_Block_Title a
+{
+   color: #1677ff;
+   cursor: pointer;
+}
+
+#bbkGuideMainPlace .bbkGuideGoToPostFromSearchButton
+{
+   display: inline-block;
+   margin-top:10px;
+   background: none;
+   border-radius:0px;
+   height:20px;
+}
+#bbkGuideMainPlace .bbkGuideGoToPostFromSearchButton svg
+{
+   margin-right:17px;
+   fill:black;
+   opacity:0.15;
+   transition: all 0.1s;
+}
+#bbkGuideMainPlace .bbkGuideGoToPostFromSearchButton svg:hover
+{
+   opacity:1;
+}
+
+#bbkGuideMainPlace #bbkGuideDonatButton
+{
+    background: none;
+    border:none;
+    font-size:10px;
+    top:27px;
+    right:387px;
+    height:30px;
+    position: absolute;
+    opacity:0.1;
+    transition: all 0.2s;
+    cursor: pointer;
+    outline: none;
+    user-select: none;
+    border: none;
+}
+#bbkGuideMainPlace #bbkGuideDonatButton:hover
+{
+    opacity:1;
+}
+#bbkGuideMainPlace svg:focus,
+#bbkGuideMainPlace svg:active,
+#bbkGuideMainPlace svg *:focus,
+#bbkGuideMainPlace svg *:active {
+  outline: none !important;
+}
+
+/* Иконка для экспорта вкладки */
+#bbkGuideMainPlace .bbkGuideExpTabIcon
+{
+    margin-left:15px;
+    vertical-align: middle;
+    margin-top:-7px;
+    cursor: pointer;
+    transition: all 0.1s;
+    opacity:0.25;
+    display: inline-block;
+}
+#bbkGuideMainPlace .bbkGuideExpTabIcon:hover
+{
+    opacity:1;
+}
+
+#bbkGuideMainPlace #bbkGuideHappyBirthdayBlock
+{
+    position: absolute;
+    top:25px;
+    right:20px;
+    width:260px;
+    height:40px;
+    background: white;
+    border-radius:10px;
+    text-align: center;
+    font-family: arial;
+    font-size:15px;
+    letter-spacing:0.2px;
+    line-height:40px;
+    cursor: pointer;
+    display: none;
+    transition: all 0.3s;
+    color: black;
+}
+
+#bbkGuideMainPlace #bbkGuide_SearchResultsCounter
+{
+    position: absolute;
+    top:20px;
+    left:207px;
+    opacity:0.2;
+    font-family: -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans',sans-serif,'Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol','Noto Color Emoji';
+    font-size: 20px;
+    user-select: none;
+    cursor: normal;
+    color: black;
+}
+
+/* Место для сохраненных поисков */
+#bbkGuideMainPlace #bbkGuide_SavedSearchesPlace
+{
+    width:580px;
+    min-height:40px;
+    background: none;
+    margin-left:20px;
+    margin-top:15px;
+    margin-bottom:-15px;
+    border-radius:0px;
+}
+
+#bbkGuideMainPlace #bbkGuide_SavedSearchesPlace button
+{
+    height:37px;
+    border:none;
+    border-bottom:none;
+    border-radius:10px;
+    cursor: pointer;
+    background: rgba(255,255,255,0.7);
+    padding-left:15px;
+    padding-right:15px;
+    line-height:21px;
+    font-family: arial;
+    font-size:14px;
+    letter-spacing:0.2px;
+    transition: all 0.2s;
+    margin-right:10px;
+    margin-bottom:10px;
+    opacity:1;
+    color: black;
+}
+
+#bbkGuideMainPlace #bbkGuide_SavedSearchesPlace button:hover
+{
+    background: #333;
+    color: white;
+}
+
+#bbkGuideMainPlace #bbkGuide_SearchSaveButton
+{
+    position: absolute;
+    right:30px;
+    top:132px;
+    width:24px;
+    opacity:0.15;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+#bbkGuideMainPlace #bbkGuide_SearchSaveButton:hover
+{
+    opacity:1;
+}
+
+#bbkGuideHintBlock
+{
+   position: fixed;
+   left: 0;
+   top: 50%;
+   transform: translateY(-50%);
+   width: 22px;
+   height: 90px;
+   background: black;
+   border-radius: 0 65px 65px 0;
+   z-index: 500000;
+   cursor: pointer;
+   box-shadow: 3px 0 14px rgba(30, 42, 68, 0.35);
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+   opacity: 0.85;
+   user-select: none;
+}
+#bbkGuideHintBlock:hover
+{
+   width: 32px;
+   opacity: 1;
+   box-shadow: 4px 0 20px rgba(30, 42, 68, 0.5);
+}
+#bbkGuideHintBlock .bbkGuideHintArrow
+{
+   color: white;
+   font-size: 14px;
+   font-weight: bold;
+   font-family: arial, sans-serif;
+   animation: bbkGuideHintPulse 1.8s ease-in-out infinite;
+   pointer-events: none;
+}
+@keyframes bbkGuideHintPulse
+{
+   0%, 100% { transform: translateX(0); opacity: 0.7; }
+   50%      { transform: translateX(3px); opacity: 1; }
+}
+/* Скрытие после первого открытия */
+#bbkGuideHintBlock.bbkGuideHintHidden
+{
+   opacity: 0;
+   pointer-events: none;
+   transform: translateY(-50%) translateX(-30px);
+}

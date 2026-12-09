@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Guide",
+  "version": "0.2",
+  "description": "The perfect tool for storing your templates or quick replies for jobs and texting",
+  "permissions": ["storage"],
+  "icons": {
+    "16": "icon.png",
+    "32": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "jquery.js",
+        "content.js"
+      ],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
