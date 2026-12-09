@@ -16,7 +16,10 @@
 - **🖱️ Drag & Drop** — Rearrange tabs and notes with your mouse. Guide remembers the order.
 - **🔗 Link Opening** — Optionally open links from notes directly.
 - **📊 Statistics** — See how many notes and clicks you've accumulated.
-
+<img src="s1.png" alt="Guide Main Screen" width="600">
+<img src="s2.png" alt="Guide Tab" width="600">
+<img src="s3.png" alt="Guide Search" width="600">
+<img src="s4.png" alt="Guide Edit" width="600">
 ---
 
 ## 🚀 Installation
